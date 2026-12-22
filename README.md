@@ -1,20 +1,5 @@
 # Fiqri Albani — Portfolio
 
-Portofolio satu halaman yang dimigrasikan dari `src/test.html` ke **React + TypeScript** (Vite + Tailwind CSS) tanpa mengubah desain, komponen, teks, maupun perilakunya.
-
-## Menjalankan proyek
-
-```bash
-npm install
-npm run dev
-```
-
-Perintah lain:
-
-```bash
-npm run build      # type-check TypeScript + build produksi ke dist/
-npm run preview    # pratinjau hasil build
-npm run typecheck  # jalankan TypeScript type-check saja
 ```
 
 ## Struktur
@@ -44,11 +29,3 @@ src/
     Footer.tsx                 # Footer
   test.html                    # File HTML asli (disimpan sebagai referensi)
 ```
-
-## Catatan migrasi
-
-- Semua markup, class Tailwind, atribut `data-*`, `aria-*`, dan ID dari `test.html` dipertahankan.
-- Interaksi yang sebelumnya memakai script global (`setLang`, `goProject`, `nextProject`, `prevProject`) dipindahkan ke state React.
-- Konfigurasi Tailwind dari `<script id="tailwind-config">` dipindahkan ke `tailwind.config.js` (termasuk plugin `forms` dan `container-queries`).
-- CSS kustom dari `<style>` dipindahkan ke `src/index.css`.
-- Foto profil dan ketiga foto project memakai file lokal di `src/assets/` (tidak lagi memakai URL eksternal).
