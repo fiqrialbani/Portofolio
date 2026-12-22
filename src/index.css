@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.bg-grid-paper {
+  background-color: #F6F4F0;
+  background-image:
+    linear-gradient(to right, #D8D5D0 1px, transparent 1px),
+    linear-gradient(to bottom, #D8D5D0 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-grid-purple {
+  background-color: #885AC8;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.shadow-brutal {
+  box-shadow: 4px 4px 0 #111111;
+}
+
+.shadow-brutal-sm {
+  box-shadow: 3px 3px 0 #111111;
+}
+
+.brutal-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #111111;
+}
+
+.brutal-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #111111;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .brutal-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
