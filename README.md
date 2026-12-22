@@ -1,7 +1,5 @@
 # Fiqri Albani — Portfolio
 
-```
-
 ## Struktur
 
 ```
@@ -27,5 +25,4 @@ src/
     Certifications.tsx         # Panel sertifikasi
     Contact.tsx                # CTA kontak
     Footer.tsx                 # Footer
-  test.html                    # File HTML asli (disimpan sebagai referensi)
 ```
