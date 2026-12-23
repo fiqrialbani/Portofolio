@@ -1,3 +1,19 @@
+import cssLogo from "../assets/tech/css3.svg";
+import drizzleLogo from "../assets/tech/drizzle.svg";
+import fastifyLogo from "../assets/tech/fastify.svg";
+import figmaLogo from "../assets/tech/figma.svg";
+import gitLogo from "../assets/tech/git.svg";
+import githubLogo from "../assets/tech/github.svg";
+import htmlLogo from "../assets/tech/html5.svg";
+import javascriptLogo from "../assets/tech/javascript.svg";
+import mysqlLogo from "../assets/tech/mysql.svg";
+import nodeLogo from "../assets/tech/nodejs.svg";
+import postgresLogo from "../assets/tech/postgresql.svg";
+import pythonLogo from "../assets/tech/python.svg";
+import reactLogo from "../assets/tech/react.svg";
+import tailwindLogo from "../assets/tech/tailwindcss.svg";
+import typescriptLogo from "../assets/tech/typescript.svg";
+import vscodeLogo from "../assets/tech/vscode.svg";
 import type { Translate } from "../i18n";
 import { revealStyle } from "../lib/motion";
 
@@ -5,55 +21,28 @@ interface SkillsProps {
   t: Translate;
 }
 
-interface SkillCategory {
-  icon: string;
-  title: string;
-  items: string[];
-  className: string;
+interface SkillItem {
+  name: string;
+  logo: string;
 }
 
-const SKILL_CATEGORIES: ReadonlyArray<SkillCategory> = [
-  {
-    icon: "web",
-    title: "FRONTEND",
-    items: ["HTML", "CSS", "TAILWIND CSS", "JAVASCRIPT", "TYPESCRIPT", "REACT"],
-    className:
-      "p-gutter-lg border-b-2 sm:border-r-2 border-ink flex flex-col gap-gutter-sm",
-  },
-  {
-    icon: "dns",
-    title: "BACKEND",
-    items: ["NODE.JS", "FASTIFY", "DRIZZLE ORM"],
-    className:
-      "p-gutter-lg border-b-2 lg:border-r-2 border-ink flex flex-col gap-gutter-sm",
-  },
-  {
-    icon: "storage",
-    title: "DATABASE",
-    items: ["POSTGRESQL", "MYSQL"],
-    className:
-      "p-gutter-lg border-b-2 sm:border-r-2 lg:border-r-0 border-ink flex flex-col gap-gutter-sm",
-  },
-  {
-    icon: "terminal",
-    title: "PROGRAMMING LANGUAGES",
-    items: ["PYTHON"],
-    className:
-      "p-gutter-lg border-b-2 lg:border-b-0 lg:border-r-2 border-ink flex flex-col gap-gutter-sm",
-  },
-  {
-    icon: "design_services",
-    title: "DESIGN",
-    items: ["FIGMA"],
-    className:
-      "p-gutter-lg border-b-2 sm:border-b-0 sm:border-r-2 border-ink flex flex-col gap-gutter-sm",
-  },
-  {
-    icon: "build",
-    title: "TOOLS",
-    items: ["GIT", "GITHUB", "VS CODE"],
-    className: "p-gutter-lg flex flex-col gap-gutter-sm",
-  },
+const SKILLS: ReadonlyArray<SkillItem> = [
+  { name: "HTML", logo: htmlLogo },
+  { name: "CSS", logo: cssLogo },
+  { name: "Tailwind CSS", logo: tailwindLogo },
+  { name: "JavaScript", logo: javascriptLogo },
+  { name: "TypeScript", logo: typescriptLogo },
+  { name: "React", logo: reactLogo },
+  { name: "Node.js", logo: nodeLogo },
+  { name: "Fastify", logo: fastifyLogo },
+  { name: "Drizzle ORM", logo: drizzleLogo },
+  { name: "PostgreSQL", logo: postgresLogo },
+  { name: "MySQL", logo: mysqlLogo },
+  { name: "Python", logo: pythonLogo },
+  { name: "Figma", logo: figmaLogo },
+  { name: "Git", logo: gitLogo },
+  { name: "GitHub", logo: githubLogo },
+  { name: "VS Code", logo: vscodeLogo },
 ];
 
 export function Skills({ t }: SkillsProps) {
@@ -67,7 +56,7 @@ export function Skills({ t }: SkillsProps) {
       <div
         data-reveal="section"
         style={revealStyle(0)}
-        className="lg:col-span-2 bg-purple text-on-purple p-gutter-lg flex items-center lg:items-start justify-between border-b-2 lg:border-b-0 lg:border-r-2 border-ink"
+        className="lg:col-span-2 bg-purple text-on-purple p-gutter-lg flex items-center justify-between lg:flex-col lg:items-start lg:justify-center lg:gap-gutter-sm border-b-2 lg:border-b-0 lg:border-r-2 border-ink"
       >
         <h2
           data-design-text-token="headline-md"
@@ -84,43 +73,32 @@ export function Skills({ t }: SkillsProps) {
         </span>
       </div>
 
-      {/* Right Structured 6-Category Tech Stack Grid */}
-      <div className="lg:col-span-10 bg-white grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        {SKILL_CATEGORIES.map((category, categoryIndex) => (
-          <div key={category.title} className={category.className}>
-            <div
-              data-reveal
-              style={revealStyle(60 + categoryIndex * 45)}
-              className="flex items-center gap-gutter-xs"
+      {/* Tech Stack */}
+      <div className="lg:col-span-10 bg-white p-gutter-lg sm:p-gutter-xl">
+        <ul className="grid grid-cols-2 gap-x-gutter-md gap-y-gutter-lg sm:grid-cols-4 xl:grid-cols-8">
+          {SKILLS.map((item, index) => (
+            <li
+              key={item.name}
+              data-reveal="badge"
+              style={revealStyle(80 + index * 35)}
+              className="flex flex-col items-center gap-gutter-sm text-center"
             >
-              <span
-                className="material-symbols-outlined text-title-lg text-ink"
+              <img
+                src={item.logo}
+                alt=""
                 aria-hidden="true"
-              >
-                {category.icon}
+                width={36}
+                height={36}
+                decoding="async"
+                draggable={false}
+                className="w-9 h-9 object-contain select-none"
+              />
+              <span className="font-label text-label-sm text-ink whitespace-nowrap">
+                {item.name}
               </span>
-              <h3
-                data-design-text-token="label-lg"
-                className="font-label text-label-lg uppercase text-ink"
-              >
-                {category.title}
-              </h3>
-            </div>
-            <div className="flex flex-wrap gap-gutter-xs">
-              {category.items.map((item, itemIndex) => (
-                <span
-                  key={item}
-                  data-design-text-token="label-sm"
-                  data-reveal="badge"
-                  style={revealStyle(120 + categoryIndex * 40 + itemIndex * 45)}
-                  className="bg-paper border-2 border-ink px-gutter-sm py-gutter-xs font-label text-label-sm uppercase text-ink"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

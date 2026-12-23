@@ -57,7 +57,7 @@ export function Hero({ t }: HeroProps) {
             {t('hero_desc')}
           </p>
 
-          {/* Two CTAs Side by Side */}
+          {/* Primary CTA */}
           <div
             data-reveal
             style={revealStyle(180)}
@@ -75,21 +75,6 @@ export function Hero({ t }: HeroProps) {
               </span>
               <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                 arrow_forward
-              </span>
-            </a>
-
-            <a
-              href="#experience"
-              data-component-id="button-secondary"
-              data-component-type="button"
-              data-component-variant="secondary"
-              className="brutal-btn inline-flex items-center justify-center gap-gutter-sm bg-white text-ink border-2 border-ink rounded-none px-gutter-lg py-gutter-md font-label text-label-lg uppercase shadow-brutal-sm transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-            >
-              <span data-design-text-token="label-lg" data-i18n="cta_resume">
-                {t('cta_resume')}
-              </span>
-              <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                description
               </span>
             </a>
           </div>
