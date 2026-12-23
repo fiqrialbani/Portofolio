@@ -1,4 +1,5 @@
 import type { Translate, TranslationKey } from '../i18n';
+import { revealStyle } from '../lib/motion';
 
 interface AboutProps {
   t: Translate;
@@ -22,10 +23,14 @@ const ABOUT_PILLARS: ReadonlyArray<{
 
 export function About({ t }: AboutProps) {
   return (
-    <section id="about" className="grid grid-cols-1 lg:grid-cols-12 border-b-2 border-ink">
+    <section id="about" data-section className="grid grid-cols-1 lg:grid-cols-12 border-b-2 border-ink">
       {/* Left Column: Section Label & Structured Focus Metadata */}
       <div className="lg:col-span-4 bg-muted text-on-muted p-gutter-xl flex flex-col justify-between gap-gutter-lg border-b-2 lg:border-b-0 lg:border-r-2 border-ink">
-        <div className="flex items-center justify-between gap-gutter-sm">
+        <div
+          data-reveal="section"
+          style={revealStyle(0)}
+          className="flex items-center justify-between gap-gutter-sm"
+        >
           <h2
             data-design-text-token="headline-md"
             data-i18n="about_title"
@@ -39,8 +44,13 @@ export function About({ t }: AboutProps) {
         </div>
 
         <dl className="flex flex-col gap-gutter-md border-t-2 border-ink pt-gutter-md">
-          {ABOUT_META.map((item) => (
-            <div key={item.labelKey} className="flex flex-col gap-gutter-xs">
+          {ABOUT_META.map((item, index) => (
+            <div
+              key={item.labelKey}
+              data-reveal
+              style={revealStyle(80 + index * 55)}
+              className="flex flex-col gap-gutter-xs"
+            >
               <dt
                 data-design-text-token="label-sm"
                 data-i18n={item.labelKey}
@@ -66,6 +76,8 @@ export function About({ t }: AboutProps) {
           <p
             data-design-text-token="body-md"
             data-i18n="about_p1"
+            data-reveal
+            style={revealStyle(60)}
             className="font-body text-body-md text-ink text-pretty"
           >
             {t('about_p1')}
@@ -73,6 +85,8 @@ export function About({ t }: AboutProps) {
           <p
             data-design-text-token="body-md"
             data-i18n="about_p2"
+            data-reveal
+            style={revealStyle(120)}
             className="font-body text-body-md text-ink text-pretty"
           >
             {t('about_p2')}
@@ -80,9 +94,11 @@ export function About({ t }: AboutProps) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-          {ABOUT_PILLARS.map((pillar) => (
+          {ABOUT_PILLARS.map((pillar, index) => (
             <div
               key={pillar.titleKey}
+              data-reveal
+              style={revealStyle(200 + index * 75)}
               className="bg-paper border-2 border-ink p-gutter-md shadow-brutal-sm flex flex-col gap-gutter-xs"
             >
               <span className="material-symbols-outlined text-headline-md text-ink" aria-hidden="true">

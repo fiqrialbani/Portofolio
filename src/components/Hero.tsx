@@ -1,5 +1,6 @@
 import portraitSrc from '../assets/profile.webp';
 import type { Translate } from '../i18n';
+import { revealStyle } from '../lib/motion';
 
 interface HeroProps {
   t: Translate;
@@ -13,7 +14,7 @@ const PROFILE_SNIPPET = `const focus = [
 
 export function Hero({ t }: HeroProps) {
   return (
-    <section className="grid grid-cols-1 lg:grid-cols-12 border-b-2 border-ink">
+    <section data-section className="grid grid-cols-1 lg:grid-cols-12 border-b-2 border-ink">
       {/* Left Column: Introduction */}
       <div className="lg:col-span-6 bg-grid-paper p-gutter-xl flex flex-col justify-between gap-gutter-lg border-b-2 lg:border-b-0 lg:border-r-2 border-ink">
         <div className="flex flex-col items-start gap-gutter-md">
@@ -23,6 +24,8 @@ export function Hero({ t }: HeroProps) {
             data-component-variant="label"
             data-design-text-token="label-lg"
             data-i18n="hero_eyebrow"
+            data-reveal
+            style={revealStyle(0)}
             className="inline-block bg-purple text-on-purple border-2 border-ink px-gutter-sm py-gutter-xs font-label text-label-lg uppercase shadow-brutal-sm"
           >
             {t('hero_eyebrow')}
@@ -34,6 +37,8 @@ export function Hero({ t }: HeroProps) {
             data-component-variant="display"
             data-design-text-token="display-lg"
             data-i18n="hero_title"
+            data-reveal
+            style={revealStyle(60)}
             className="font-display text-display-lg-mobile md:text-display-lg uppercase text-ink text-balance"
           >
             {t('hero_title')}
@@ -45,13 +50,19 @@ export function Hero({ t }: HeroProps) {
             data-component-variant="body"
             data-design-text-token="body-md"
             data-i18n="hero_desc"
+            data-reveal
+            style={revealStyle(120)}
             className="font-body text-body-md text-ink max-w-prose text-pretty"
           >
             {t('hero_desc')}
           </p>
 
           {/* Two CTAs Side by Side */}
-          <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+          <div
+            data-reveal
+            style={revealStyle(180)}
+            className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs"
+          >
             <a
               href="#projects"
               data-component-id="button-primary"
@@ -85,7 +96,11 @@ export function Hero({ t }: HeroProps) {
         </div>
 
         {/* Connect With Me + Social Icon Buttons */}
-        <div className="flex flex-col gap-gutter-sm pt-gutter-md border-t-2 border-ink">
+        <div
+          data-reveal
+          style={revealStyle(240)}
+          className="flex flex-col gap-gutter-sm pt-gutter-md border-t-2 border-ink"
+        >
           <span data-design-text-token="label-sm" data-i18n="hero_connect" className="font-label text-label-sm uppercase text-ink">
             {t('hero_connect')}
           </span>
@@ -134,14 +149,22 @@ export function Hero({ t }: HeroProps) {
 
       {/* Right Column: Personal Visual */}
       <div className="lg:col-span-6 bg-pink p-gutter-xl flex items-center justify-center relative overflow-hidden">
-        <div className="relative w-full max-w-sm">
+        <div
+          data-reveal
+          style={revealStyle(140)}
+          className="relative w-full max-w-sm"
+        >
           {/* Lime Decorative Offset Layer */}
-          <div className="bg-lime border-2 border-ink w-full h-full absolute top-3 left-3" aria-hidden="true"></div>
+          <div
+            data-parallax="14"
+            className="bg-lime border-2 border-ink w-full h-full absolute top-3 left-3"
+            aria-hidden="true"
+          ></div>
           {/* Portrait Frame */}
           <div className="relative bg-white border-2 border-ink overflow-hidden aspect-[3/4]">
             <img
               src={portraitSrc}
-              alt="Portrait of Fiqri Albani, Informatics Engineering student and software developer"
+              alt="Portrait of Fiqri Albani, Informatics Engineering student and web developer"
               className="w-full h-full object-cover"
             />
           </div>

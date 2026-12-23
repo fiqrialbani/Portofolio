@@ -3,6 +3,7 @@ import kkgamesImg from '../assets/projects/kkgames.jpg';
 import ruangkuImg from '../assets/projects/ruangku.jpg';
 import taskhubImg from '../assets/projects/taskhub.jpg';
 import type { Translate, TranslationKey } from '../i18n';
+import { revealStyle } from '../lib/motion';
 
 interface ProjectsProps {
   t: Translate;
@@ -73,7 +74,11 @@ export function Projects({ t }: ProjectsProps) {
       id="projects"
       className="lg:col-span-8 bg-paper p-gutter-xl flex flex-col gap-gutter-lg border-b-2 lg:border-b-0 lg:border-r-2 border-ink"
     >
-      <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div
+        data-reveal
+        style={revealStyle(0)}
+        className="flex flex-wrap items-center justify-between gap-gutter-md"
+      >
         <h2
           data-design-text-token="headline-md"
           data-i18n="projects_title"
@@ -133,6 +138,8 @@ export function Projects({ t }: ProjectsProps) {
             data-component-id="card-action"
             data-component-type="card"
             data-component-variant="action"
+            data-reveal
+            style={revealStyle(80)}
             className="bg-white border-2 border-ink rounded-none shadow-brutal flex flex-col justify-between"
           >
             <div className={`border-b-2 border-ink ${project.imageBgClass} aspect-video overflow-hidden`}>
@@ -158,10 +165,12 @@ export function Projects({ t }: ProjectsProps) {
                 {t(project.descriptionKey)}
               </p>
               <div className="flex flex-wrap gap-gutter-xs pt-gutter-xs">
-                {project.tags.map((tag) => (
+                {project.tags.map((tag, tagIndex) => (
                   <span
                     key={tag}
                     data-design-text-token="label-sm"
+                    data-reveal="badge"
+                    style={revealStyle(180 + tagIndex * 45)}
                     className="bg-paper border-2 border-ink px-gutter-sm py-gutter-xs font-label text-label-sm uppercase text-ink"
                   >
                     {tag}
@@ -189,6 +198,8 @@ export function Projects({ t }: ProjectsProps) {
 
         {/* Slide Indicators */}
         <div
+          data-reveal
+          style={revealStyle(220)}
           className="flex items-center justify-center gap-gutter-sm pt-gutter-xs"
           role="tablist"
           aria-label="Project slides"

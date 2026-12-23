@@ -1,4 +1,5 @@
 import type { Translate } from '../i18n';
+import { revealStyle } from '../lib/motion';
 
 interface CertificationsProps {
   t: Translate;
@@ -34,13 +35,15 @@ export function Certifications({ t }: CertificationsProps) {
         <h2
           data-design-text-token="headline-md"
           data-i18n="certs_title"
+          data-reveal
+          style={revealStyle(60)}
           className="font-headline text-headline-md uppercase text-ink"
         >
           {t('certs_title')}
         </h2>
 
         <div className="flex flex-col gap-gutter-md">
-          {CERTIFICATIONS.map((certification) => (
+          {CERTIFICATIONS.map((certification, index) => (
             <a
               key={certification.href}
               href={certification.href}
@@ -49,6 +52,8 @@ export function Certifications({ t }: CertificationsProps) {
               data-component-id="card-interactive"
               data-component-type="card"
               data-component-variant="interactive"
+              data-reveal
+              style={revealStyle(140 + index * 90)}
               className="bg-white border-2 border-ink rounded-none shadow-brutal p-gutter-md flex flex-col items-center text-center gap-gutter-xs hover:bg-paper transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
             >
               <span className="material-symbols-outlined text-headline-md text-ink" aria-hidden="true">
@@ -70,6 +75,8 @@ export function Certifications({ t }: CertificationsProps) {
 
       <a
         href="#certifications"
+        data-reveal
+        style={revealStyle(410)}
         className="brutal-btn inline-flex items-center justify-center gap-gutter-sm bg-white text-ink border-2 border-ink px-gutter-md py-gutter-md font-label text-label-lg uppercase shadow-brutal-sm transition-transform duration-state-change ease-state-change"
       >
         <span data-design-text-token="label-lg" data-i18n="view_all_certs">

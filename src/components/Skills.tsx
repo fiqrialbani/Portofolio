@@ -1,4 +1,5 @@
 import type { Translate } from "../i18n";
+import { revealStyle } from "../lib/motion";
 
 interface SkillsProps {
   t: Translate;
@@ -36,7 +37,7 @@ const SKILL_CATEGORIES: ReadonlyArray<SkillCategory> = [
   {
     icon: "terminal",
     title: "PROGRAMMING LANGUAGES",
-    items: ["PYTHON", "JAVA"],
+    items: ["PYTHON"],
     className:
       "p-gutter-lg border-b-2 lg:border-b-0 lg:border-r-2 border-ink flex flex-col gap-gutter-sm",
   },
@@ -59,10 +60,15 @@ export function Skills({ t }: SkillsProps) {
   return (
     <section
       id="skills"
+      data-section
       className="grid grid-cols-1 lg:grid-cols-12 border-b-2 border-ink"
     >
       {/* Left Purple Label Panel */}
-      <div className="lg:col-span-2 bg-purple text-on-purple p-gutter-lg flex items-center lg:items-start justify-between border-b-2 lg:border-b-0 lg:border-r-2 border-ink">
+      <div
+        data-reveal="section"
+        style={revealStyle(0)}
+        className="lg:col-span-2 bg-purple text-on-purple p-gutter-lg flex items-center lg:items-start justify-between border-b-2 lg:border-b-0 lg:border-r-2 border-ink"
+      >
         <h2
           data-design-text-token="headline-md"
           data-i18n="skills_title"
@@ -80,9 +86,13 @@ export function Skills({ t }: SkillsProps) {
 
       {/* Right Structured 6-Category Tech Stack Grid */}
       <div className="lg:col-span-10 bg-white grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        {SKILL_CATEGORIES.map((category) => (
+        {SKILL_CATEGORIES.map((category, categoryIndex) => (
           <div key={category.title} className={category.className}>
-            <div className="flex items-center gap-gutter-xs">
+            <div
+              data-reveal
+              style={revealStyle(60 + categoryIndex * 45)}
+              className="flex items-center gap-gutter-xs"
+            >
               <span
                 className="material-symbols-outlined text-title-lg text-ink"
                 aria-hidden="true"
@@ -97,10 +107,12 @@ export function Skills({ t }: SkillsProps) {
               </h3>
             </div>
             <div className="flex flex-wrap gap-gutter-xs">
-              {category.items.map((item) => (
+              {category.items.map((item, itemIndex) => (
                 <span
                   key={item}
                   data-design-text-token="label-sm"
+                  data-reveal="badge"
+                  style={revealStyle(120 + categoryIndex * 40 + itemIndex * 45)}
                   className="bg-paper border-2 border-ink px-gutter-sm py-gutter-xs font-label text-label-sm uppercase text-ink"
                 >
                   {item}

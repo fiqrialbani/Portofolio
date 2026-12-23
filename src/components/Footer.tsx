@@ -1,4 +1,5 @@
 import type { Translate } from '../i18n';
+import { revealStyle } from '../lib/motion';
 
 interface FooterProps {
   t: Translate;
@@ -6,7 +7,12 @@ interface FooterProps {
 
 export function Footer({ t }: FooterProps) {
   return (
-    <footer className="bg-white border-t-2 border-ink flex flex-wrap items-center justify-between gap-gutter-md">
+    <footer
+      data-section
+      data-reveal
+      style={revealStyle(0)}
+      className="bg-white border-t-2 border-ink flex flex-wrap items-center justify-between gap-gutter-md"
+    >
       <a
         href="#top"
         className="bg-lime text-on-lime border-r-2 border-ink px-gutter-lg py-gutter-md flex items-center gap-gutter-sm"

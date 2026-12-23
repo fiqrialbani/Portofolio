@@ -6,12 +6,17 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
+import { ScrollProgress } from './components/ScrollProgress';
 import { Skills } from './components/Skills';
+import { useParallax, useScrollReveal } from './hooks/useScrollEffects';
 import { translations } from './i18n';
 import type { Lang, Translate } from './i18n';
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('en');
+
+  useScrollReveal();
+  useParallax();
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -20,7 +25,9 @@ export default function App() {
   const t: Translate = (key) => translations[lang][key];
 
   return (
-    <div className="max-w-7xl mx-auto p-gutter-md lg:p-gutter-lg">
+    <>
+      <ScrollProgress />
+      <div className="max-w-7xl mx-auto p-gutter-md lg:p-gutter-lg">
       <div className="border-2 border-ink bg-paper shadow-brutal">
         {/* 4.1 HEADER / NAVIGATION */}
         <Header lang={lang} onLanguageChange={setLang} t={t} />
@@ -36,7 +43,10 @@ export default function App() {
           <About t={t} />
 
           {/* 4.4 FEATURED PROJECTS (2/3) + CERTIFICATIONS (1/3) */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 border-b-2 border-ink">
+          <section
+            data-section
+            className="grid grid-cols-1 lg:grid-cols-12 border-b-2 border-ink"
+          >
             <Projects t={t} />
             <Certifications t={t} />
           </section>
@@ -47,7 +57,8 @@ export default function App() {
 
         {/* 4.6 FOOTER */}
         <Footer t={t} />
+        </div>
       </div>
-    </div>
+    </>
   );
 }
