@@ -1,4 +1,4 @@
-# Fiqri Albani — Portfolio
+# Fiqri Albani - Portfolio
 
 ## Struktur
 
