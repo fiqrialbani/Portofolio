@@ -81,19 +81,21 @@ export function Projects({ t }: ProjectsProps) {
   const slideAnimationRef = useRef<Animation | null>(null);
   const mountedRef = useRef(false);
 
-  const goProject = (idx: number) => {
+  const goProject = (idx: number, direction?: number) => {
     const next = (idx + TOTAL_SLIDES) % TOTAL_SLIDES;
     if (next === currentSlide) return;
-    directionRef.current = next > currentSlide ? 1 : -1;
+    directionRef.current = direction ?? (idx > currentSlide ? 1 : -1);
     setCurrentSlide(next);
   };
 
-  const nextProject = () => goProject(currentSlide + 1);
-  const prevProject = () => goProject(currentSlide - 1);
+  const nextProject = () => goProject(currentSlide + 1, 1);
+  const prevProject = () => goProject(currentSlide - 1, -1);
 
   // Slide the newly shown card in from the navigation direction.
-  // First-time slides use the IntersectionObserver reveal; already-settled
-  // slides use a short WAAPI fade + horizontal offset so they never remount.
+  // The card and its children are forced into their final revealed state in the
+  // same layout pass: otherwise a quick click could show a card that is still
+  // waiting on the slower scroll-reveal (or never settled), skipping the slide.
+  // That made only wrap-around back to the already-settled first card animate.
   useLayoutEffect(() => {
     if (!mountedRef.current) {
       mountedRef.current = true;
@@ -110,9 +112,14 @@ export function Projects({ t }: ProjectsProps) {
     const slide = carouselRef.current?.querySelector<HTMLElement>(
       `[data-project-slide="${currentSlide}"]`,
     );
-    if (!slide || !slide.classList.contains('is-settled')) return;
+    if (!slide) return;
     if (typeof slide.animate !== 'function') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    slide.classList.add('is-revealed', 'is-settled');
+    slide.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+      el.classList.add('is-revealed', 'is-settled');
+    });
 
     const direction = directionRef.current || 1;
     const animation = slide.animate(
