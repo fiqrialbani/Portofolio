@@ -81,7 +81,7 @@ export function Skills({ t }: SkillsProps) {
               key={item.name}
               data-reveal="badge"
               style={revealStyle(80 + index * 35)}
-              className="flex flex-col items-center gap-gutter-sm text-center"
+              className="skill-item flex flex-col items-center gap-gutter-sm text-center"
             >
               <img
                 src={item.logo}
@@ -91,7 +91,7 @@ export function Skills({ t }: SkillsProps) {
                 height={36}
                 decoding="async"
                 draggable={false}
-                className="w-9 h-9 object-contain select-none"
+                className="skill-logo w-9 h-9 object-contain select-none"
               />
               <span className="font-label text-label-sm text-ink whitespace-nowrap">
                 {item.name}

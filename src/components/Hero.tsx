@@ -73,7 +73,7 @@ export function Hero({ t }: HeroProps) {
               <span data-design-text-token="label-lg" data-i18n="cta_work">
                 {t('cta_work')}
               </span>
-              <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+              <span className="material-symbols-outlined btn-icon text-body-md" aria-hidden="true">
                 arrow_forward
               </span>
             </a>

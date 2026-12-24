@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import gamematchImg from '../assets/projects/gamematch.jpg';
 import kkgamesImg from '../assets/projects/kkgames.jpg';
 import ruangkuImg from '../assets/projects/ruangku.jpg';
 import taskhubImg from '../assets/projects/taskhub.jpg';
@@ -22,6 +23,17 @@ interface Project {
 }
 
 const PROJECTS: ReadonlyArray<Project> = [
+  {
+    title: 'GAMEMATCH',
+    image: gamematchImg,
+    imageAlt: 'GameMatch game discovery platform preview',
+    imageBgClass: 'bg-lime',
+    typeKey: 'proj_type_4',
+    categoryKey: 'proj_cat_4',
+    descriptionKey: 'proj_desc_4',
+    tags: ['NEXT.JS', 'TYPESCRIPT', 'TAILWIND CSS', 'RAWG API'],
+    url: 'https://game-match-seven.vercel.app/',
+  },
   {
     title: 'TASKHUB',
     image: taskhubImg,
@@ -58,16 +70,74 @@ const PROJECTS: ReadonlyArray<Project> = [
 ];
 
 const TOTAL_SLIDES = PROJECTS.length;
+const SLIDE_DURATION_MS = 200;
+const SLIDE_OFFSET_PX = 20;
 
 export function Projects({ t }: ProjectsProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const slideFromRef = useRef(0);
+  const directionRef = useRef(1);
+  const slideAnimationRef = useRef<Animation | null>(null);
+  const mountedRef = useRef(false);
 
   const goProject = (idx: number) => {
-    setCurrentSlide((idx + TOTAL_SLIDES) % TOTAL_SLIDES);
+    const next = (idx + TOTAL_SLIDES) % TOTAL_SLIDES;
+    if (next === currentSlide) return;
+    directionRef.current = next > currentSlide ? 1 : -1;
+    setCurrentSlide(next);
   };
 
   const nextProject = () => goProject(currentSlide + 1);
   const prevProject = () => goProject(currentSlide - 1);
+
+  // Slide the newly shown card in from the navigation direction.
+  // First-time slides use the IntersectionObserver reveal; already-settled
+  // slides use a short WAAPI fade + horizontal offset so they never remount.
+  useLayoutEffect(() => {
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      return;
+    }
+
+    const previousSlide = slideFromRef.current;
+    slideFromRef.current = currentSlide;
+    if (previousSlide === currentSlide) return;
+
+    slideAnimationRef.current?.cancel();
+    slideAnimationRef.current = null;
+
+    const slide = carouselRef.current?.querySelector<HTMLElement>(
+      `[data-project-slide="${currentSlide}"]`,
+    );
+    if (!slide || !slide.classList.contains('is-settled')) return;
+    if (typeof slide.animate !== 'function') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const direction = directionRef.current || 1;
+    const animation = slide.animate(
+      [
+        { opacity: 0, transform: `translateX(${direction * SLIDE_OFFSET_PX}px)` },
+        { opacity: 1, transform: 'translateX(0)' },
+      ],
+      {
+        duration: SLIDE_DURATION_MS,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    );
+    slideAnimationRef.current = animation;
+    animation.addEventListener('finish', () => {
+      if (slideAnimationRef.current === animation) slideAnimationRef.current = null;
+    });
+  }, [currentSlide]);
+
+  useEffect(
+    () => () => {
+      slideAnimationRef.current?.cancel();
+      slideAnimationRef.current = null;
+    },
+    [],
+  );
 
   return (
     <div
@@ -108,7 +178,7 @@ export function Projects({ t }: ProjectsProps) {
             data-component-variant="icon"
             className="brutal-btn inline-flex items-center justify-center w-11 h-11 bg-pink text-on-pink border-2 border-ink rounded-none shadow-brutal-sm transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
           >
-            <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+            <span className="material-symbols-outlined btn-icon text-title-lg" data-nudge="left" aria-hidden="true">
               chevron_left
             </span>
           </button>
@@ -121,7 +191,7 @@ export function Projects({ t }: ProjectsProps) {
             data-component-variant="icon"
             className="brutal-btn inline-flex items-center justify-center w-11 h-11 bg-pink text-on-pink border-2 border-ink rounded-none shadow-brutal-sm transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
           >
-            <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+            <span className="material-symbols-outlined btn-icon text-title-lg" data-nudge="right" aria-hidden="true">
               chevron_right
             </span>
           </button>
@@ -129,7 +199,7 @@ export function Projects({ t }: ProjectsProps) {
       </div>
 
       {/* Project Card Carousel Container */}
-      <div id="project-carousel" className="flex flex-col gap-gutter-md">
+      <div id="project-carousel" ref={carouselRef} className="flex flex-col gap-gutter-md">
         {PROJECTS.map((project, index) => (
           <article
             key={project.title}
@@ -140,10 +210,10 @@ export function Projects({ t }: ProjectsProps) {
             data-component-variant="action"
             data-reveal
             style={revealStyle(80)}
-            className="bg-white border-2 border-ink rounded-none shadow-brutal flex flex-col justify-between"
+            className="project-card bg-white border-2 border-ink rounded-none shadow-brutal flex flex-col justify-between"
           >
             <div className={`border-b-2 border-ink ${project.imageBgClass} aspect-video overflow-hidden`}>
-              <img src={project.image} alt={project.imageAlt} className="w-full h-full object-cover" />
+              <img src={project.image} alt={project.imageAlt} className="project-image w-full h-full object-cover" />
             </div>
             <div className="p-gutter-lg flex flex-col gap-gutter-sm">
               <header className="flex flex-wrap items-baseline justify-between gap-gutter-sm">
@@ -188,7 +258,7 @@ export function Projects({ t }: ProjectsProps) {
                 <span data-design-text-token="label-lg" data-i18n="view_details">
                   {t('view_details')}
                 </span>
-                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                <span className="material-symbols-outlined btn-icon text-body-md" data-nudge="up-right" aria-hidden="true">
                   arrow_outward
                 </span>
               </a>

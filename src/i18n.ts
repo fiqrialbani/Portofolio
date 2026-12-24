@@ -34,19 +34,24 @@ export const translations = {
     proj_type_1: "INDIVIDUAL PROJECT",
     proj_type_2: "GROUP PROJECT",
     proj_type_3: "GROUP PROJECT · BACKEND",
+    proj_type_4: "INDIVIDUAL PROJECT",
     proj_cat_1: "Productivity · Task Management",
     proj_cat_2: "E-Commerce · Gaming Services",
     proj_cat_3: "Management System · Room Reservation",
-    proj_desc_1: "A clean, personalized, and Gen-Z friendly task management application to streamline daily productivity with a seamless user experience.",
+    proj_cat_4: "Game Discovery · Game Catalogue",
+    proj_desc_1: "A browser-based task manager that combines categories, deadlines, progress tracking, and a built-in Pomodoro timer in one clean, themeable interface.",
     proj_desc_2: "A responsive front-end web platform designed for gaming top-up services, featuring a clean layout and optimized user flow.",
     proj_desc_3: "A room reservation platform designed to streamline room booking and scheduling through a structured backend architecture, efficient data management, and secure API services.",
+    proj_desc_4: "GameMatch is a neobrutalist game discovery platform where you can search, filter, sort, and save games from a 140-title catalogue. Built with Next.js, TypeScript, and Tailwind CSS, with data pulled from the RAWG API.",
     view_details: "VISIT LIVE SITE",
     certs_title: "CERTIFICATIONS",
     verify_link: "VERIFY CREDENTIAL",
+    view_certificate_pdf: "VIEW CERTIFICATE (PDF)",
     view_all_certs: "VIEW ALL CERTIFICATIONS",
     contact_headline: "LET'S BUILD SOMETHING AMAZING TOGETHER.",
     get_in_touch: "GET IN TOUCH",
-    footer_copy: "© 2026 FIQRI ALBANI. ALL RIGHTS RESERVED."
+    footer_copy: "© 2026 FIQRI ALBANI. ALL RIGHTS RESERVED.",
+    back_to_top: "BACK TO TOP"
   },
   id: {
     nav_skills: "Keahlian",
@@ -82,19 +87,24 @@ export const translations = {
     proj_type_1: "PROYEK INDIVIDU",
     proj_type_2: "PROYEK KELOMPOK",
     proj_type_3: "PROYEK KELOMPOK · BACKEND",
+    proj_type_4: "PROYEK INDIVIDU",
     proj_cat_1: "Produktivitas · Manajemen Tugas",
     proj_cat_2: "E-Commerce · Layanan Gaming",
     proj_cat_3: "Sistem Manajemen · Reservasi Ruangan",
-    proj_desc_1: "Aplikasi manajemen tugas yang bersih, personal, dan ramah Gen-Z untuk memperlancar produktivitas harian dengan pengalaman pengguna yang mulus.",
+    proj_cat_4: "Penemuan Game · Katalog Game",
+    proj_desc_1: "Task manager berbasis browser yang menggabungkan kategori, tenggat waktu, pelacakan progres, dan Pomodoro timer bawaan dalam satu antarmuka rapi dengan mode terang/gelap.",
     proj_desc_2: "Platform web front-end responsif untuk layanan top-up game dengan tata letak bersih dan alur pengguna yang teroptimasi.",
     proj_desc_3: "Platform reservasi ruangan untuk mempermudah pemesanan dan penjadwalan ruangan melalui arsitektur backend terstruktur, manajemen data efisien, dan layanan API yang aman.",
+    proj_desc_4: "GameMatch adalah platform penemuan game bergaya neobrutalis untuk mencari, memfilter, mengurutkan, dan menyimpan game dari katalog berisi 140 judul. Dibangun dengan Next.js, TypeScript, dan Tailwind CSS, dengan data yang diambil dari RAWG API.",
     view_details: "KUNJUNGI SITUS",
     certs_title: "SERTIFIKAT",
     verify_link: "VERIFIKASI KREDENSIAL",
+    view_certificate_pdf: "LIHAT SERTIFIKAT (PDF)",
     view_all_certs: "SEMUA SERTIFIKAT",
     contact_headline: "MARI BANGUN SESUATU YANG BERDAMPAK BERSAMA.",
     get_in_touch: "KIRIM PESAN",
-    footer_copy: "© 2026 FIQRI ALBANI. HAK CIPTA DILINDUNGI."
+    footer_copy: "© 2026 FIQRI ALBANI. HAK CIPTA DILINDUNGI.",
+    back_to_top: "KEMBALI KE ATAS"
   }
 } as const;
 

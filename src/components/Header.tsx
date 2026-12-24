@@ -97,7 +97,7 @@ export function Header({ lang, onLanguageChange, t }: HeaderProps) {
           <span data-design-text-token="label-lg" data-i18n="nav_contact">
             {t('nav_contact')}
           </span>
-          <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+          <span className="material-symbols-outlined btn-icon text-body-md" aria-hidden="true">
             arrow_forward
           </span>
         </a>

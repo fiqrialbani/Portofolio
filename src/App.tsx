@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { About } from './components/About';
+import { BackToTop } from './components/BackToTop';
 import { Certifications } from './components/Certifications';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -59,6 +60,7 @@ export default function App() {
         <Footer t={t} />
         </div>
       </div>
+      <BackToTop t={t} />
     </>
   );
 }

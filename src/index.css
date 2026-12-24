@@ -178,6 +178,100 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   Hover micro-interactions & Back to Top
+   Pointer-fine + no-preference only so touch and reduced-motion users never
+   get stuck or animated hover states.
+   -------------------------------------------------------------------------- */
+
+.project-image {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cert-card {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease-out;
+}
+
+.skill-logo {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-icon {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover .project-image {
+    transform: scale(1.03);
+  }
+
+  .cert-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #111111;
+    background-color: #F6F4F0;
+  }
+
+  .skill-item:hover .skill-logo {
+    transform: translateY(-3px);
+  }
+
+  .brutal-btn:hover .btn-icon {
+    transform: translateX(2px);
+  }
+
+  .brutal-btn:hover .btn-icon[data-nudge='left'] {
+    transform: translateX(-2px);
+  }
+
+  .brutal-btn:hover .btn-icon[data-nudge='up'] {
+    transform: translateY(-2px);
+  }
+
+  .brutal-btn:hover .btn-icon[data-nudge='up-right'] {
+    transform: translate(2px, -2px);
+  }
+}
+
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  translate: 0 12px;
+  transition:
+    opacity 200ms ease-out,
+    translate 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out,
+    visibility 0s linear 200ms;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  translate: 0 0;
+  transition:
+    opacity 200ms ease-out,
+    translate 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out,
+    visibility 0s;
+}
+
+@media (min-width: 640px) {
+  .back-to-top {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -206,6 +300,18 @@
   }
 
   .scroll-progress-bar {
+    transition: none !important;
+  }
+
+  .back-to-top {
+    transition: none !important;
+    translate: none !important;
+  }
+
+  .project-image,
+  .cert-card,
+  .skill-logo,
+  .btn-icon {
     transition: none !important;
   }
 }
