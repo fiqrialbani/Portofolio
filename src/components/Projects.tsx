@@ -65,7 +65,7 @@ const PROJECTS: ReadonlyArray<Project> = [
     typeKey: 'proj_type_2',
     categoryKey: 'proj_cat_2',
     descriptionKey: 'proj_desc_2',
-    tags: ['HTML', 'TAILWIND CSS', 'JAVASCRIPT'],
+    tags: ['REACT', 'JAVASCRIPT', 'TAILWIND CSS', 'FRAMER MOTION', 'VITE', 'REACT ROUTER', 'ZOD', 'REACT HOOK FORM', 'LUCIDE', 'OXLINT'],
     url: 'https://kk-games-top-up.vercel.app/',
   },
   {
