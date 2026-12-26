@@ -48,7 +48,7 @@ export function About({ t }: AboutProps) {
             <div
               key={item.labelKey}
               data-reveal
-              style={revealStyle(80 + index * 55)}
+              style={revealStyle(60 + index * 40)}
               className="flex flex-col gap-gutter-xs"
             >
               <dt
@@ -77,7 +77,7 @@ export function About({ t }: AboutProps) {
             data-design-text-token="body-md"
             data-i18n="about_p1"
             data-reveal
-            style={revealStyle(60)}
+            style={revealStyle(45)}
             className="font-body text-body-md text-ink text-pretty"
           >
             {t('about_p1')}
@@ -86,7 +86,7 @@ export function About({ t }: AboutProps) {
             data-design-text-token="body-md"
             data-i18n="about_p2"
             data-reveal
-            style={revealStyle(120)}
+            style={revealStyle(90)}
             className="font-body text-body-md text-ink text-pretty"
           >
             {t('about_p2')}
@@ -98,7 +98,7 @@ export function About({ t }: AboutProps) {
             <div
               key={pillar.titleKey}
               data-reveal
-              style={revealStyle(200 + index * 75)}
+              style={revealStyle(140 + index * 55)}
               className="bg-paper border-2 border-ink p-gutter-md shadow-brutal-sm flex flex-col gap-gutter-xs"
             >
               <span className="material-symbols-outlined text-headline-md text-ink" aria-hidden="true">

@@ -47,9 +47,8 @@ export function useScrollReveal() {
               revealObserver?.unobserve(entry.target);
             }
           },
-          // No negative bottom root margin: short elements at the very end of the
-          // page (the footer) must still be able to intersect at max scroll.
-          { rootMargin: '0px', threshold: 0.1 },
+          // Trigger on first pixel visible so tall elements do not wait for 10%.
+          { rootMargin: '0px', threshold: 0 },
         );
         revealElements.forEach((el) => revealObserver?.observe(el));
 

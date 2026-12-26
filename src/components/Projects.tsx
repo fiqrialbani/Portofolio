@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import gamematchImg from '../assets/projects/gamematch.jpg';
-import kkgamesImg from '../assets/projects/kkgames.jpg';
-import ruangkuImg from '../assets/projects/ruangku.jpg';
-import taskhubImg from '../assets/projects/taskhub.jpg';
+import gamematchImg from '../assets/projects/gamematch.webp';
+import kkgamesImg from '../assets/projects/kkgames.webp';
+import kopiruangImg from '../assets/projects/kopiruang.webp';
+import ruangkuImg from '../assets/projects/ruangku.webp';
+import taskhubImg from '../assets/projects/taskhub.webp';
 import type { Translate, TranslationKey } from '../i18n';
 import { revealStyle } from '../lib/motion';
 
@@ -23,6 +24,17 @@ interface Project {
 }
 
 const PROJECTS: ReadonlyArray<Project> = [
+  {
+    title: 'KOPI RUANG',
+    image: kopiruangImg,
+    imageAlt: 'Kopi Ruang cafe and patisserie landing page preview',
+    imageBgClass: 'bg-pink',
+    typeKey: 'proj_type_5',
+    categoryKey: 'proj_cat_5',
+    descriptionKey: 'proj_desc_5',
+    tags: ['REACT', 'TYPESCRIPT', 'TAILWIND CSS', 'FRAMER MOTION', 'VITE'],
+    url: 'https://kopi-ruang-pi.vercel.app/',
+  },
   {
     title: 'GAMEMATCH',
     image: gamematchImg,
@@ -70,32 +82,38 @@ const PROJECTS: ReadonlyArray<Project> = [
 ];
 
 const TOTAL_SLIDES = PROJECTS.length;
-const SLIDE_DURATION_MS = 200;
-const SLIDE_OFFSET_PX = 20;
+const SLIDE_DURATION_MS = 220;
+const SLIDE_OFFSET_PX = 16;
+const EXIT_DURATION_MS = 150;
+const EXIT_OFFSET_PX = 12;
 
 export function Projects({ t }: ProjectsProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [exitingSlide, setExitingSlide] = useState<number | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
   const slideFromRef = useRef(0);
   const directionRef = useRef(1);
   const slideAnimationRef = useRef<Animation | null>(null);
+  const exitAnimationRef = useRef<Animation | null>(null);
   const mountedRef = useRef(false);
 
   const goProject = (idx: number, direction?: number) => {
     const next = (idx + TOTAL_SLIDES) % TOTAL_SLIDES;
     if (next === currentSlide) return;
     directionRef.current = direction ?? (idx > currentSlide ? 1 : -1);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setExitingSlide(reduced ? null : currentSlide);
     setCurrentSlide(next);
   };
 
   const nextProject = () => goProject(currentSlide + 1, 1);
   const prevProject = () => goProject(currentSlide - 1, -1);
 
-  // Slide the newly shown card in from the navigation direction.
-  // The card and its children are forced into their final revealed state in the
-  // same layout pass: otherwise a quick click could show a card that is still
-  // waiting on the slower scroll-reveal (or never settled), skipping the slide.
-  // That made only wrap-around back to the already-settled first card animate.
+  // Crossfade slides in the navigation direction. The outgoing card is kept as an
+  // absolute overlay until it fades, while the incoming card sizes the layout.
+  // Both cards and children are forced revealed in the same layout pass: without
+  // it, a quick click could show a card still waiting on the slower scroll-reveal
+  // and skip the transition.
   useLayoutEffect(() => {
     if (!mountedRef.current) {
       mountedRef.current = true;
@@ -104,44 +122,87 @@ export function Projects({ t }: ProjectsProps) {
 
     const previousSlide = slideFromRef.current;
     slideFromRef.current = currentSlide;
+
+    // Drop the finished exit animation once its card is hidden, or its
+    // fill:forwards styles would stick to the card on later visits.
+    if (exitingSlide === null) {
+      exitAnimationRef.current?.cancel();
+      exitAnimationRef.current = null;
+    }
+
     if (previousSlide === currentSlide) return;
 
     slideAnimationRef.current?.cancel();
     slideAnimationRef.current = null;
+    exitAnimationRef.current?.cancel();
+    exitAnimationRef.current = null;
 
-    const slide = carouselRef.current?.querySelector<HTMLElement>(
-      `[data-project-slide="${currentSlide}"]`,
-    );
-    if (!slide) return;
-    if (typeof slide.animate !== 'function') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    slide.classList.add('is-revealed', 'is-settled');
-    slide.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
-      el.classList.add('is-revealed', 'is-settled');
-    });
-
+    const carousel = carouselRef.current;
+    if (!carousel) return;
     const direction = directionRef.current || 1;
-    const animation = slide.animate(
-      [
-        { opacity: 0, transform: `translateX(${direction * SLIDE_OFFSET_PX}px)` },
-        { opacity: 1, transform: 'translateX(0)' },
-      ],
-      {
-        duration: SLIDE_DURATION_MS,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      },
+    const slide = carousel.querySelector<HTMLElement>(
+      `[data-project-slide="${currentSlide}"]`,
     );
-    slideAnimationRef.current = animation;
-    animation.addEventListener('finish', () => {
-      if (slideAnimationRef.current === animation) slideAnimationRef.current = null;
-    });
-  }, [currentSlide]);
+    const exitingIndex = exitingSlide;
+    const exiting =
+      exitingIndex === null
+        ? null
+        : carousel.querySelector<HTMLElement>(`[data-project-slide="${exitingIndex}"]`);
+
+    if (slide) {
+      slide.classList.add('is-revealed', 'is-settled');
+      slide.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+        el.classList.add('is-revealed', 'is-settled');
+      });
+
+      if (typeof slide.animate === 'function') {
+        const animation = slide.animate(
+          [
+            { opacity: 0, transform: `translateX(${direction * SLIDE_OFFSET_PX}px)` },
+            { opacity: 1, transform: 'translateX(0)' },
+          ],
+          {
+            duration: SLIDE_DURATION_MS,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          },
+        );
+        slideAnimationRef.current = animation;
+        animation.addEventListener('finish', () => {
+          if (slideAnimationRef.current === animation) slideAnimationRef.current = null;
+        });
+      }
+    }
+
+    if (exiting && typeof exiting.animate === 'function') {
+      exiting.classList.add('is-revealed', 'is-settled');
+      const animation = exiting.animate(
+        [
+          { opacity: 1, transform: 'translateX(0)' },
+          { opacity: 0, transform: `translateX(${-direction * EXIT_OFFSET_PX}px)` },
+        ],
+        {
+          duration: EXIT_DURATION_MS,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards',
+        },
+      );
+      exitAnimationRef.current = animation;
+      animation.addEventListener('finish', () => {
+        if (exitAnimationRef.current === animation) {
+          setExitingSlide((value) => (value === exitingIndex ? null : value));
+        }
+      });
+    }
+  }, [currentSlide, exitingSlide]);
 
   useEffect(
     () => () => {
       slideAnimationRef.current?.cancel();
       slideAnimationRef.current = null;
+      exitAnimationRef.current?.cancel();
+      exitAnimationRef.current = null;
     },
     [],
   );
@@ -207,17 +268,27 @@ export function Projects({ t }: ProjectsProps) {
 
       {/* Project Card Carousel Container */}
       <div id="project-carousel" ref={carouselRef} className="flex flex-col gap-gutter-md">
-        {PROJECTS.map((project, index) => (
+        <div className="relative">
+        {PROJECTS.map((project, index) => {
+          const isActive = index === currentSlide;
+          const isExiting = index === exitingSlide;
+          return (
           <article
             key={project.title}
             data-project-slide={index}
-            hidden={index !== currentSlide}
+            data-project-exiting={isExiting || undefined}
+            hidden={!isActive && !isExiting}
+            aria-hidden={isExiting || undefined}
             data-component-id="card-action"
             data-component-type="card"
             data-component-variant="action"
             data-reveal
-            style={revealStyle(80)}
-            className="project-card bg-white border-2 border-ink rounded-none shadow-brutal flex flex-col justify-between"
+            style={revealStyle(60)}
+            className={`project-card bg-white border-2 border-ink rounded-none shadow-brutal flex flex-col justify-between ${
+              isExiting
+                ? 'pointer-events-none absolute inset-x-0 top-0 z-0'
+                : 'relative z-10'
+            }`}
           >
             <div className={`border-b-2 border-ink ${project.imageBgClass} aspect-video overflow-hidden`}>
               <img src={project.image} alt={project.imageAlt} className="project-image w-full h-full object-cover" />
@@ -247,7 +318,7 @@ export function Projects({ t }: ProjectsProps) {
                     key={tag}
                     data-design-text-token="label-sm"
                     data-reveal="badge"
-                    style={revealStyle(180 + tagIndex * 45)}
+                    style={revealStyle(140 + tagIndex * 32)}
                     className="bg-paper border-2 border-ink px-gutter-sm py-gutter-xs font-label text-label-sm uppercase text-ink"
                   >
                     {tag}
@@ -271,13 +342,15 @@ export function Projects({ t }: ProjectsProps) {
               </a>
             </footer>
           </article>
-        ))}
+          );
+        })}
+        </div>
 
         {/* Slide Indicators */}
         <div
           data-reveal
-          style={revealStyle(220)}
-          className="flex items-center justify-center gap-gutter-sm pt-gutter-xs"
+          style={revealStyle(160)}
+          className="relative z-10 flex items-center justify-center gap-gutter-sm pt-gutter-xs"
           role="tablist"
           aria-label="Project slides"
         >

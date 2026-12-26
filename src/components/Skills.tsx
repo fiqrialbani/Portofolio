@@ -24,25 +24,26 @@ interface SkillsProps {
 interface SkillItem {
   name: string;
   logo: string;
+  color: string;
 }
 
 const SKILLS: ReadonlyArray<SkillItem> = [
-  { name: "HTML", logo: htmlLogo },
-  { name: "CSS", logo: cssLogo },
-  { name: "Tailwind CSS", logo: tailwindLogo },
-  { name: "JavaScript", logo: javascriptLogo },
-  { name: "TypeScript", logo: typescriptLogo },
-  { name: "React", logo: reactLogo },
-  { name: "Node.js", logo: nodeLogo },
-  { name: "Fastify", logo: fastifyLogo },
-  { name: "Drizzle ORM", logo: drizzleLogo },
-  { name: "PostgreSQL", logo: postgresLogo },
-  { name: "MySQL", logo: mysqlLogo },
-  { name: "Python", logo: pythonLogo },
-  { name: "Figma", logo: figmaLogo },
-  { name: "Git", logo: gitLogo },
-  { name: "GitHub", logo: githubLogo },
-  { name: "VS Code", logo: vscodeLogo },
+  { name: "HTML", logo: htmlLogo, color: "#E34F26" },
+  { name: "CSS", logo: cssLogo, color: "#1572B6" },
+  { name: "Tailwind CSS", logo: tailwindLogo, color: "#06B6D4" },
+  { name: "JavaScript", logo: javascriptLogo, color: "#F7DF1E" },
+  { name: "TypeScript", logo: typescriptLogo, color: "#3178C6" },
+  { name: "React", logo: reactLogo, color: "#61DAFB" },
+  { name: "Node.js", logo: nodeLogo, color: "#5FA04E" },
+  { name: "Fastify", logo: fastifyLogo, color: "#000000" },
+  { name: "Drizzle ORM", logo: drizzleLogo, color: "#C5F74F" },
+  { name: "PostgreSQL", logo: postgresLogo, color: "#4169E1" },
+  { name: "MySQL", logo: mysqlLogo, color: "#4479A1" },
+  { name: "Python", logo: pythonLogo, color: "#3776AB" },
+  { name: "Figma", logo: figmaLogo, color: "#F24E1E" },
+  { name: "Git", logo: gitLogo, color: "#F05032" },
+  { name: "GitHub", logo: githubLogo, color: "#181717" },
+  { name: "VS Code", logo: vscodeLogo, color: "#007ACC" },
 ];
 
 export function Skills({ t }: SkillsProps) {
@@ -80,18 +81,17 @@ export function Skills({ t }: SkillsProps) {
             <li
               key={item.name}
               data-reveal="badge"
-              style={revealStyle(80 + index * 35)}
+              style={revealStyle(60 + index * 24)}
               className="skill-item flex flex-col items-center gap-gutter-sm text-center"
             >
-              <img
-                src={item.logo}
-                alt=""
+              <span
                 aria-hidden="true"
-                width={36}
-                height={36}
-                decoding="async"
-                draggable={false}
-                className="skill-logo w-9 h-9 object-contain select-none"
+                style={{
+                  color: item.color,
+                  maskImage: `url("${item.logo}")`,
+                  WebkitMaskImage: `url("${item.logo}")`,
+                }}
+                className="skill-logo w-9 h-9 select-none"
               />
               <span className="font-label text-label-sm text-ink whitespace-nowrap">
                 {item.name}

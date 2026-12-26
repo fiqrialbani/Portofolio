@@ -47,7 +47,7 @@ export function Certifications({ t }: CertificationsProps) {
           data-design-text-token="headline-md"
           data-i18n="certs_title"
           data-reveal
-          style={revealStyle(60)}
+          style={revealStyle(45)}
           className="font-headline text-headline-md uppercase text-ink"
         >
           {t('certs_title')}
@@ -64,7 +64,7 @@ export function Certifications({ t }: CertificationsProps) {
               data-component-type="card"
               data-component-variant="interactive"
               data-reveal
-              style={revealStyle(140 + index * 90)}
+              style={revealStyle(100 + index * 60)}
               className="cert-card bg-white border-2 border-ink rounded-none shadow-brutal p-gutter-md flex flex-col items-center text-center gap-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
             >
               <span className="material-symbols-outlined text-headline-md text-ink" aria-hidden="true">
@@ -91,7 +91,7 @@ export function Certifications({ t }: CertificationsProps) {
       <a
         href="#certifications"
         data-reveal
-        style={revealStyle(140 + CERTIFICATIONS.length * 90)}
+        style={revealStyle(100 + CERTIFICATIONS.length * 60)}
         className="brutal-btn inline-flex items-center justify-center gap-gutter-sm bg-white text-ink border-2 border-ink px-gutter-md py-gutter-md font-label text-label-lg uppercase shadow-brutal-sm transition-transform duration-state-change ease-state-change"
       >
         <span data-design-text-token="label-lg" data-i18n="view_all_certs">

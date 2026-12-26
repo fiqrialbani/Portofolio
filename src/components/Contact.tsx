@@ -17,14 +17,14 @@ export function Contact({ t }: ContactProps) {
           data-design-text-token="headline-lg"
           data-i18n="contact_headline"
           data-reveal
-          style={revealStyle(40)}
+          style={revealStyle(30)}
           className="font-headline text-headline-lg uppercase text-white text-balance"
         >
           {t('contact_headline')}
         </h2>
         <div
           data-reveal
-          style={revealStyle(100)}
+          style={revealStyle(75)}
           className="flex flex-wrap items-center gap-gutter-md"
         >
           <span data-design-text-token="body-sm" className="font-body text-body-sm text-white">
@@ -38,7 +38,7 @@ export function Contact({ t }: ContactProps) {
 
       <div
         data-reveal
-        style={revealStyle(180)}
+        style={revealStyle(130)}
         className="flex items-center gap-gutter-md shrink-0"
       >
         <a

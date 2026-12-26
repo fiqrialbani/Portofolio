@@ -38,7 +38,7 @@ export function Hero({ t }: HeroProps) {
             data-design-text-token="display-lg"
             data-i18n="hero_title"
             data-reveal
-            style={revealStyle(60)}
+            style={revealStyle(45)}
             className="font-display text-display-lg-mobile md:text-display-lg uppercase text-ink text-balance"
           >
             {t('hero_title')}
@@ -51,7 +51,7 @@ export function Hero({ t }: HeroProps) {
             data-design-text-token="body-md"
             data-i18n="hero_desc"
             data-reveal
-            style={revealStyle(120)}
+            style={revealStyle(90)}
             className="font-body text-body-md text-ink max-w-prose text-pretty"
           >
             {t('hero_desc')}
@@ -60,7 +60,7 @@ export function Hero({ t }: HeroProps) {
           {/* Primary CTA */}
           <div
             data-reveal
-            style={revealStyle(180)}
+            style={revealStyle(135)}
             className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs"
           >
             <a
@@ -83,7 +83,7 @@ export function Hero({ t }: HeroProps) {
         {/* Connect With Me + Social Icon Buttons */}
         <div
           data-reveal
-          style={revealStyle(240)}
+          style={revealStyle(180)}
           className="flex flex-col gap-gutter-sm pt-gutter-md border-t-2 border-ink"
         >
           <span data-design-text-token="label-sm" data-i18n="hero_connect" className="font-label text-label-sm uppercase text-ink">
@@ -136,7 +136,7 @@ export function Hero({ t }: HeroProps) {
       <div className="lg:col-span-6 bg-pink p-gutter-xl flex items-center justify-center relative overflow-hidden">
         <div
           data-reveal
-          style={revealStyle(140)}
+          style={revealStyle(100)}
           className="relative w-full max-w-sm"
         >
           {/* Lime Decorative Offset Layer */}
